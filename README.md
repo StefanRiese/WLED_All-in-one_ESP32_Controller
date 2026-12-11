@@ -22,6 +22,10 @@ This board is designed to connect addressable LEDs/Neopixel strips and handle th
 <img src="./Images/WLED_All-in-one_ESP32_Controller_top.png" width="50%" height="50%">
 <img src="./Images/WLED_All-in-one_ESP32_Controller_bottom.png" width="50%" height="50%">
 
+## USB-C version
+A variant with a USB-C connector instead of the barrel jack (max. 3A) is in
+[`USB-C/`](./USB-C/README.md).
+
 ## Features
 - ESP32-WROOM-32E
 - 5,5mm / 2,1mm barrel jack connector for input voltage
