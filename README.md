@@ -37,28 +37,39 @@ This board is designed to connect addressable LEDs/Neopixel strips and handle th
 
 |Comment|Designator|Footprint|LCSC
 |---|---|---|---
-2.7K|R4|R_0603_1608Metric|C13167
-100nF|C5,C6,C7|C_0603_1608Metric|C14663
-47µF|C3|C_0805_2012Metric|C16780
-10µF|C2,C4|C_0603_1608Metric|C19702
-330|R5|R_0603_1608Metric|C23138
 1000µF|C1|CP_Elec_10x10|C249474
-10K|R1,R2,R3|R_0603_1608Metric|C25804
-AMS1117-3.3|U1|SOT-89-3|C347256
-TXS0102DCU|U3|VSSOP-8_2.3x2mm_P0.5mm|C53434
-ESP32-WROOM-32|U2|ESP32-WROOM-32|C701342
+10µF|C2,C4|C_0603_1608Metric|C19702
+47µF|C3|C_0805_2012Metric|C16780
+100nF|C5,C6,C7|C_0603_1608Metric|C14663
+1µF|C8|C_0603_1608Metric|C15849
 LED|D1|LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder|C84256
+Conn_01x07_Female|J1,J5|PinHeader_1x07_P2.54mm_Vertical|
 Barrel_Jack|J2|BarrelJack_Horizontal|
 Screw_Terminal_01x04|J3|TerminalBlock_bornier-4_P5.08mm|
 Conn_01x03_Female|J4|PinHeader_1x03_P2.54mm_Vertical|
-Conn_01x07_Female|J1|PinHeader_1x07_P2.54mm_Vertical|
-Conn_01x07_Female|J5|PinHeader_1x07_P2.54mm_Vertical|
+10K|R1,R2,R3|R_0603_1608Metric|C25804
+2.7K|R4|R_0603_1608Metric|C13167
+330|R5|R_0603_1608Metric|C23138
+AMS1117-3.3|U1|SOT-89-3|C347256
+ESP32-WROOM-32E|U2|ESP32-WROOM-32|C701342
+TXS0102DCU|U3|VSSOP-8_2.3x2mm_P0.5mm|C53434
 
 - 2 x 2-pin screw terminal (https://www.amazon.de/gp/product/B08JB6SSCJ)
 - 1 x Barrel Jack Adapter DS-210 (5,5mm / 2,1mm) (https://www.ebay.de/itm/182379482999)
 
 ## Wiring diagram
-- https://github.com/Hasenpups/WLED_All-in-one_ESP32_Controller/blob/main/WLED_All-in-one_ESP32_Controller.pdf
+- [KiCad/WLED_All-in-one_ESP32_Controller.pdf](./KiCad/WLED_All-in-one_ESP32_Controller.pdf)
+
+## Production files
+The files for ordering from JLCPCB are in
+[`KiCad/jlcpcb/production_files/`](./KiCad/jlcpcb/production_files): Gerbers and
+drill files (zip), BOM and placement file (CPL). The KiCad project is in
+[`KiCad/`](./KiCad), saved in KiCad 6 format.
+
+If you re-export the production files with the JLCPCB plugin, delete the
+`*-VScore.gbr` file it creates. The plugin exports the User.Comments layer under
+that name, and JLC would treat its contents (here: the antenna markings of the
+ESP32 footprint) as V-cut lines.
 
 ## Software
 - WLED: https://github.com/Aircoookie/WLED
