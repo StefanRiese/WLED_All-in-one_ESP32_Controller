@@ -7,6 +7,10 @@ so the [WLED configuration](../README.md#wled-configuration), the
 [flashing instructions](../README.md#how-to-flash-software) and the
 [addon shields](../README.md#addon-shields) apply unchanged.
 
+<img src="./Images/WLED_All-in-one_ESP32_Controller_USB-C.png" width="50%" height="50%">
+<img src="./Images/WLED_All-in-one_ESP32_Controller_USB-C_top.png" width="50%" height="50%">
+<img src="./Images/WLED_All-in-one_ESP32_Controller_USB-C_bottom.png" width="50%" height="50%">
+
 ## Differences from the barrel jack version
 - USB-C receptacle (HRO TYPE-C-31-M-12) at the left board edge instead of the
   barrel jack, so no separate barrel jack adapter is needed
@@ -69,6 +73,11 @@ TXS0102DCU|U3|VSSOP-8_2.3x2mm_P0.5mm|C53434
 
 ## Wiring diagram
 - [WLED_All-in-one_ESP32_Controller_USB-C.pdf](./WLED_All-in-one_ESP32_Controller_USB-C.pdf)
+
+## 3D model
+- [WLED_All-in-one_ESP32_Controller_USB-C.step](./WLED_All-in-one_ESP32_Controller_USB-C.step)
+
+The 3D model of the USB-C connector comes from LCSC/EasyEDA (part C165948).
 
 ## Production files
 The files for ordering from JLCPCB are in
