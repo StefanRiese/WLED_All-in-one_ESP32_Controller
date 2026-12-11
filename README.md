@@ -23,8 +23,8 @@ This board is designed to connect addressable LEDs/Neopixel strips and handle th
 <img src="./Images/WLED_All-in-one_ESP32_Controller_bottom.png" width="50%" height="50%">
 
 ## USB-C version
-A variant with a USB-C connector instead of the barrel jack (max. 3A) is in
-[`USB-C/`](./USB-C/README.md).
+A variant with a USB-C connector instead of the barrel jack (max. 3A) and one LED
+data output with an SN74AHCT1G125 level shifter is in [`USB-C/`](./USB-C/README.md).
 
 Renders: [angled](./USB-C/Images/WLED_All-in-one_ESP32_Controller_USB-C.png) ·
 [top](./USB-C/Images/WLED_All-in-one_ESP32_Controller_USB-C_top.png) ·
