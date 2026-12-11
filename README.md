@@ -19,6 +19,7 @@ If somebody wants to support me for upcoming projects :)
 This board is designed to connect addressable LEDs/Neopixel strips and handle them with the WLED firmware. Other firmware can be used as well.
 
 <img src="./Images/WLED_All-in-one_ESP32_Controller.png" width="50%" height="50%">
+<img src="./Images/WLED_All-in-one_ESP32_Controller_top.png" width="50%" height="50%">
 
 ## Features
 - ESP32-WROOM-32E
