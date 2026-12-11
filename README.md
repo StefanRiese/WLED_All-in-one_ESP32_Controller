@@ -20,6 +20,7 @@ This board is designed to connect addressable LEDs/Neopixel strips and handle th
 
 <img src="./Images/WLED_All-in-one_ESP32_Controller.png" width="50%" height="50%">
 <img src="./Images/WLED_All-in-one_ESP32_Controller_top.png" width="50%" height="50%">
+<img src="./Images/WLED_All-in-one_ESP32_Controller_bottom.png" width="50%" height="50%">
 
 ## Features
 - ESP32-WROOM-32E
