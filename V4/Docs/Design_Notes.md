@@ -16,6 +16,7 @@
 12. BOOT as a jumper, no RESET button (2026-12-14)
 13. No mounting holes: the PCB is clamped with a 2 mm board (2026-12-14)
 14. The clamp covers 2 mm along the top and bottom edge; compact layout (2026-12-14)
+15. Antenna over a cut-out, flush with the top edge; +5V trunk on the bottom layer (2026-12-14)
 
 ## Draft plan
 
@@ -80,10 +81,10 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 - Unused U3 A3–A8 outputs left open; DIR and ~OE tied to GND (B → A, always enabled)
 
 ## PCB layout status (2026-12-14)
-- `KiCad/WLED_AIO_Controller_V4.kicad_pcb` (KiCad 9), 2 layers, 58 × 37.5 mm (compact layout), no mounting holes; 2 mm clamping strips along the top and bottom edge without parts or tracks (GND pour only)
+- `KiCad/WLED_AIO_Controller_V4.kicad_pcb` (KiCad 9), 2 layers, 58 × 29.5 mm (compact layout), no mounting holes; 2 mm clamping strips along the top and bottom edge without parts or tracks (GND pour only)
 - USB-C on the left edge, 4-pin terminal on the right edge (wire entry outwards), ESP32-S3 antenna
-  2.5 mm below the top edge (outside the clamp strip) with a copper keep-out up to the edge (both layers, 48 mm wide)
-- +5V: USB-C VBUS → 2.5 mm track along the bottom → terminal pin 1; GND pour on both layers
+  over a 22 × 6 mm cut-out, antenna end flush with the top edge; copper keep-out next to the cut-out (both layers, 48 mm wide). The antenna end lies inside the top clamp strip: the clamp needs a recess there
+- +5V: USB-C VBUS → 2 vias → 2.5 mm B.Cu track under the module → terminal pin 1; GND pour on both layers (the B.Cu pour is split by the +5V track)
 - Rules: track ≥ 0.25 mm (signals), clearance ≥ 0.15 mm (routed with 0.2 mm), vias 0.6 / 0.3 mm
 - DRC: 0 errors, 0 unconnected, schematic parity OK. Remaining warnings:
   - silkscreen of J1 / J2 / U1 crosses the board edge (connector overhang, antenna outline)
@@ -93,7 +94,7 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 - BOOT is a 2-pin header JP1 (IO0 / GND) at the bottom edge, no RESET button
 - Renders: `Images/` (with parts, and bare board top/bottom)
 - BOOT jumper JP1 + pull-up R4 right next to the module IO0 pin
-- Silkscreen: references of C5, C6, C8, R2, R3 do not fit in the dense column left of the module (still on F.Fab)
+- Silkscreen: references of C5, C6, C7, C8, R1, R2, R3, R4 do not fit (still on F.Fab)
 
 ## Open questions
-- Case (board is 58 × 37.5 mm, clamped on the top and bottom edge).
+- Case (board is 58 × 29.5 mm, clamped on the top and bottom edge; recess over the antenna end).
