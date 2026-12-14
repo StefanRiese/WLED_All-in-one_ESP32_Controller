@@ -1,7 +1,7 @@
 # WLED AIO ESP32 USB V2 (ESP32-S3, USB-C)
 
 New board, not built and tested yet. Powered over USB-C; layout and components differ
-from the original boards ([barrel jack](../README.md) and [USB-C](../WLED_AIO_ESP32_USB/README.md)).
+from the [original board](../README.md) (barrel jack).
 The silkscreen on the back reads "WLED AIO ESP32 USB", Rev V2.0.
 
 ## Board

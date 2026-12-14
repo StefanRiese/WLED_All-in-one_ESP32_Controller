@@ -79,7 +79,7 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 | 2026-12-14 | Placement | USB-C left edge, screw terminal right edge, ESP32-S3 antenna at the top edge | requirement 10 |
 | 2026-12-14 | Pins | LED data IO16 → DATA; USB D-/D+ on IO19/IO20 (native USB) | free GPIO, no strapping pin |
 | 2026-12-14 | Output | 330 Ω series resistor; one 3-pin terminal: 1 = 5V, 2 = GND, 3 = DATA | requirements 11, 17 |
-| 2026-12-14 | USB-C | HRO TYPE-C-31-M-12 (C165948) | proven on the V3 USB-C board; no USB-C connector is basic |
+| 2026-12-14 | USB-C | HRO TYPE-C-31-M-12 (C165948) | proven on the earlier USB-C variant of the original board; no USB-C connector is basic |
 
 ## Schematic status (2026-12-14)
 - `KiCad/WLED_AIO_ESP32_USB_V2.kicad_sch` (KiCad 9), PDF: `KiCad/WLED_AIO_ESP32_USB_V2.pdf`
