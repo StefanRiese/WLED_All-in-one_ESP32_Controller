@@ -1,7 +1,7 @@
 # WLED All-in-one ESP32 Controller V4 (USB-C)
 
 New board, work in progress. Powered over USB-C; layout and components may differ
-from the [V3 boards](../README.md) (barrel jack and [USB-C](../USB-C/README.md)).
+from the [V3 boards](../README.md) (barrel jack and [USB-C](../WLED_AIO_ESP32_USB/README.md)).
 
 ## Requirements
 - ESP32

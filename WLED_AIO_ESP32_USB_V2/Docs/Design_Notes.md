@@ -63,7 +63,7 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 ## Decisions
 | Date | Topic | Decision | Reason |
 |---|---|---|---|
-| 2026-12-14 | Folder | `V4/`, KiCad 9 | new design |
+| 2026-12-14 | Folder | `V4/` → renamed to `WLED_AIO_ESP32_USB_V2/`, KiCad 9 | new design; common folder naming |
 | 2026-12-14 | MCU | ESP32-S3-WROOM-1 | native USB (flash/serial over the USB-C), 4 RMT channels |
 | 2026-12-14 | Level shifter | ~~SN74LVC4245APWR (C7859)~~ → SN74AHCT1G125DBVR (C7484) | one output only: single buffer, SOT-23-5, saves 8 mm board width |
 | 2026-12-14 | Mounting holes | ~~4× M3 in the corners~~ none | requirement 13: PCB is clamped with a 2 mm board |

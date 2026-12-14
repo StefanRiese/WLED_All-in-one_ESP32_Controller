@@ -16,22 +16,21 @@ If somebody wants to support me for upcoming projects :)
 - Amazon Giftcard: https://www.amazon.de/Amazon-Gutschein-per-E-Mail-Amazon/dp/B0054PDOV8 - stefan.riese@me.com
 
 # WLED All-in-one ESP32 Controller
+Boards in this repository:
+
+| Folder | Board |
+|---|---|
+| [`WLED_AIO_ESP32_Barrel/`](./WLED_AIO_ESP32_Barrel/KiCad) | original board: ESP32-WROOM-32E, barrel jack, 2 outputs, addon header (described below) |
+| [`WLED_AIO_ESP32_USB/`](./WLED_AIO_ESP32_USB/README.md) | USB-C variant of the original board |
+| [`WLED_AIO_ESP32_USB_V2/`](./WLED_AIO_ESP32_USB_V2/README.md) | new compact board: ESP32-S3, USB-C, 1 output (not tested yet) |
+| [`Addons/`](./Addons) | addon shields for the original board |
+
+## WLED_AIO_ESP32_Barrel – original board
 This board is designed to connect addressable LEDs/Neopixel strips and handle them with the WLED firmware. Other firmware can be used as well.
 
-<img src="./Images/WLED_All-in-one_ESP32_Controller.png" width="50%" height="50%">
-<img src="./Images/WLED_All-in-one_ESP32_Controller_top.png" width="50%" height="50%">
-<img src="./Images/WLED_All-in-one_ESP32_Controller_bottom.png" width="50%" height="50%">
-
-## USB-C version
-A variant with a USB-C connector instead of the barrel jack (max. 3A), without
-the microphone / addon shield header and the IR remote header, is in
-[`USB-C/`](./USB-C/README.md).
-
-Renders: [angled](./USB-C/Images/WLED_All-in-one_ESP32_Controller_USB-C.png) ·
-[top](./USB-C/Images/WLED_All-in-one_ESP32_Controller_USB-C_top.png) ·
-[bottom](./USB-C/Images/WLED_All-in-one_ESP32_Controller_USB-C_bottom.png)
-
-<a href="./USB-C/README.md"><img src="./USB-C/Images/WLED_All-in-one_ESP32_Controller_USB-C.png" width="50%" height="50%"></a>
+<img src="./WLED_AIO_ESP32_Barrel/Images/WLED_All-in-one_ESP32_Controller.png" width="50%" height="50%">
+<img src="./WLED_AIO_ESP32_Barrel/Images/WLED_All-in-one_ESP32_Controller_top.png" width="50%" height="50%">
+<img src="./WLED_AIO_ESP32_Barrel/Images/WLED_All-in-one_ESP32_Controller_bottom.png" width="50%" height="50%">
 
 ## Features
 - ESP32-WROOM-32E
@@ -71,13 +70,13 @@ TXS0102DCU|U3|VSSOP-8_2.3x2mm_P0.5mm|C53434
 - 1 x Barrel Jack Adapter DS-210 (5,5mm / 2,1mm) (https://www.ebay.de/itm/182379482999)
 
 ## Wiring diagram
-- [KiCad/WLED_All-in-one_ESP32_Controller.pdf](./KiCad/WLED_All-in-one_ESP32_Controller.pdf)
+- [WLED_AIO_ESP32_Barrel/KiCad/WLED_All-in-one_ESP32_Controller.pdf](./WLED_AIO_ESP32_Barrel/KiCad/WLED_All-in-one_ESP32_Controller.pdf)
 
 ## Production files
 The files for ordering from JLCPCB are in
-[`KiCad/jlcpcb/production_files/`](./KiCad/jlcpcb/production_files): Gerbers and
+[`WLED_AIO_ESP32_Barrel/KiCad/jlcpcb/production_files/`](./WLED_AIO_ESP32_Barrel/KiCad/jlcpcb/production_files): Gerbers and
 drill files (zip), BOM and placement file (CPL). The KiCad project is in
-[`KiCad/`](./KiCad), saved in KiCad 6 format.
+[`WLED_AIO_ESP32_Barrel/KiCad/`](./WLED_AIO_ESP32_Barrel/KiCad), saved in KiCad 6 format.
 
 If you re-export the production files with the JLCPCB plugin, delete the
 `*-VScore.gbr` file it creates. The plugin exports the User.Comments layer under
@@ -127,3 +126,32 @@ The following addon shields are available
 
 ## Case
 https://www.printables.com/model/373138-wled-all-in-one-esp32-controller-housing
+
+## WLED_AIO_ESP32_USB – USB-C version
+A variant with a USB-C connector instead of the barrel jack (max. 3A), without
+the microphone / addon shield header and the IR remote header, is in
+[`WLED_AIO_ESP32_USB/`](./WLED_AIO_ESP32_USB/README.md).
+
+Renders: [angled](./WLED_AIO_ESP32_USB/Images/WLED_All-in-one_ESP32_Controller_USB-C.png) ·
+[top](./WLED_AIO_ESP32_USB/Images/WLED_All-in-one_ESP32_Controller_USB-C_top.png) ·
+[bottom](./WLED_AIO_ESP32_USB/Images/WLED_All-in-one_ESP32_Controller_USB-C_bottom.png)
+
+<a href="./WLED_AIO_ESP32_USB/README.md"><img src="./WLED_AIO_ESP32_USB/Images/WLED_All-in-one_ESP32_Controller_USB-C.png" width="50%" height="50%"></a>
+
+## WLED_AIO_ESP32_USB_V2 – ESP32-S3, USB-C, compact
+A new compact board in [`WLED_AIO_ESP32_USB_V2/`](./WLED_AIO_ESP32_USB_V2/README.md), not built and tested yet:
+
+- ESP32-S3-WROOM-1 (N16R8), antenna over a cut-out at the top edge
+- power over USB-C (5V, max. 3A, no USB PD), VBUS goes directly to the LED terminal
+- 1 WS2812B output: GPIO16 → level shifter SN74AHCT1G125 (3.3V → 5V) → 330Ω
+- one 3-pin screw terminal (5V, GND, DATA), not assembled by JLCPCB
+- flashing and serial over the USB-C (native USB of the ESP32-S3), no USB-UART bridge needed;
+  BOOT jumper for recovery, no reset button
+- 50 × 29.5 mm, no mounting holes: the board is clamped along its top and bottom edge (2 mm)
+
+Schematic: [PDF](./WLED_AIO_ESP32_USB_V2/KiCad/WLED_AIO_Controller_V4.pdf) ·
+production files: [`WLED_AIO_ESP32_USB_V2/KiCad/jlcpcb/production_files/`](./WLED_AIO_ESP32_USB_V2/KiCad/jlcpcb/production_files) ·
+3D model: [STEP](./WLED_AIO_ESP32_USB_V2/KiCad/WLED_AIO_Controller_V4.step) ·
+renders: [top](./WLED_AIO_ESP32_USB_V2/Images/WLED_AIO_Controller_V4_top.png) · [bottom](./WLED_AIO_ESP32_USB_V2/Images/WLED_AIO_Controller_V4_bottom.png)
+
+<a href="./WLED_AIO_ESP32_USB_V2/README.md"><img src="./WLED_AIO_ESP32_USB_V2/Images/WLED_AIO_Controller_V4.png" width="50%" height="50%"></a>
