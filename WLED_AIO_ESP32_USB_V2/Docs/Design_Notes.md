@@ -22,6 +22,7 @@
 18. USB-C vertically centred on the left edge; no labels for U2, J1, U3, U4 (2026-12-14)
 19. Screw terminal vertically centred on the right edge (2026-12-14)
 20. Antenna copper keep-out over the full board width (2026-12-14)
+21. R1, R2, C3 moved above the USB-C → board 48.1 × 29.5 mm (2026-12-14)
 
 ## Draft plan
 
@@ -84,10 +85,10 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 - U3 74AHCT1G125 from the KiCad library: ~OE tied to GND (always enabled), VCC = 5V
 
 ## PCB layout status (2026-12-14)
-- `KiCad/WLED_AIO_Controller_V4.kicad_pcb` (KiCad 9), 2 layers, 50 × 29.5 mm (compact layout), no mounting holes; 2 mm clamping strips along the top and bottom edge without parts or tracks (GND pour only)
+- `KiCad/WLED_AIO_Controller_V4.kicad_pcb` (KiCad 9), 2 layers, 48.1 × 29.5 mm (compact layout), no mounting holes; 2 mm clamping strips along the top and bottom edge without parts or tracks (GND pour only)
 - USB-C on the left edge, 3-pin terminal on the right edge (wire entry outwards), ESP32-S3 antenna
   over a 22 × 6 mm cut-out (2 mm corner radius), antenna end flush with the top edge; copper keep-out over the full board width from the top edge down to the cut-out depth (both layers). The antenna end lies inside the top clamp strip: the clamp needs a recess there
-- USB-C vertically centred on the left edge, AMS1117 below it; screw terminal vertically centred on the right edge (pin 2 = GND on the centre line)
+- USB-C vertically centred on the left edge, AMS1117 below it; R1/R2 (CC) and C3 in a row above the USB-C; screw terminal vertically centred on the right edge (pin 2 = GND on the centre line)
 - +5V: USB-C VBUS pads → vias next to the connector → B.Cu riser → 2.5 mm B.Cu track under the module → terminal pin 1; GND pour on both layers (the B.Cu pour is split by the +5V track)
 - Rules: track ≥ 0.25 mm (signals), clearance ≥ 0.15 mm (routed with 0.2 mm), vias 0.6 / 0.3 mm
 - DRC: 0 errors, 0 unconnected, schematic parity OK. Remaining warnings:
@@ -109,4 +110,4 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 - Board: 2 layers, 1.6 mm, min. drill 0.3 mm, min. track 0.25 mm; the edge outline contains the antenna cut-out
 
 ## Open questions
-- Case (board is 50 × 29.5 mm, clamped on the top and bottom edge; recess over the antenna end).
+- Case (board is 48.1 × 29.5 mm, clamped on the top and bottom edge; recess over the antenna end).

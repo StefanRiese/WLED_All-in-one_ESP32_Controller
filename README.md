@@ -147,7 +147,7 @@ A new compact board in [`WLED_AIO_ESP32_USB_V2/`](./WLED_AIO_ESP32_USB_V2/README
 - one 3-pin screw terminal (5V, GND, DATA), not assembled by JLCPCB
 - flashing and serial over the USB-C (native USB of the ESP32-S3), no USB-UART bridge needed;
   BOOT jumper for recovery, no reset button
-- 50 × 29.5 mm, no mounting holes: the board is clamped along its top and bottom edge (2 mm)
+- 48.1 × 29.5 mm, no mounting holes: the board is clamped along its top and bottom edge (2 mm)
 
 Schematic: [PDF](./WLED_AIO_ESP32_USB_V2/KiCad/WLED_AIO_Controller_V4.pdf) ·
 production files: [`WLED_AIO_ESP32_USB_V2/KiCad/jlcpcb/production_files/`](./WLED_AIO_ESP32_USB_V2/KiCad/jlcpcb/production_files) ·
