@@ -85,7 +85,7 @@ The 3D model of the USB-C connector comes from LCSC/EasyEDA (part C165948).
 The files for ordering from JLCPCB are in
 [`jlcpcb/production_files/`](./jlcpcb/production_files): Gerbers and drill files
 (zip), BOM and placement file (CPL). The KiCad project in this folder is saved
-in KiCad 6 format.
+in KiCad 9 format.
 
 - Check the orientation of the USB-C connector (J2) in JLC's placement preview:
   its opening must point to the board edge. The rotation in the CPL file is the
