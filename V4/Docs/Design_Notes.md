@@ -2,7 +2,7 @@
 
 ## Requirements (2026-12-14)
 1. ESP32
-2. 2 digital outputs for WS2812B LEDs
+2. ~~2 digital outputs~~ → 1 digital output for WS2812B LEDs (changed 2026-12-14, see 17)
 3. Power over USB-C
 4. USB-C power goes directly to the LED power output
 5. Mostly basic components from JLCPCB
@@ -12,12 +12,13 @@
 9. No additional components (no IR, microphone, button input, addon header, fuse or
    back-feed diode) (2026-12-14)
 10. USB-C on the left side, screw terminals on the right side (2026-12-14)
-11. Only one screw terminal with 4 pins: 5V, GND, DATA1, DATA2 (2026-12-14)
+11. Only one screw terminal: 3 pins 5V, GND, DATA (was 4 pins with DATA1, DATA2) (2026-12-14)
 12. BOOT as a jumper, no RESET button (2026-12-14)
 13. No mounting holes: the PCB is clamped with a 2 mm board (2026-12-14)
 14. The clamp covers 2 mm along the top and bottom edge; compact layout (2026-12-14)
 15. Antenna over a cut-out, flush with the top edge; +5V trunk on the bottom layer (2026-12-14)
 16. USB-C shell 1 mm over the left board edge; BOOT jumper vertical; no C/R silkscreen labels (2026-12-14)
+17. Only one LED output; the SN74LVC4245A is replaced by a single buffer SN74AHCT1G125 → board 50 × 29.5 mm (2026-12-14)
 
 ## Draft plan
 
@@ -27,8 +28,7 @@ USB-C ──VBUS──┬──────────────────�
  (CC 5.1k)    ├─ bulk caps 2× 47µF + 100nF
               └─ AMS1117-3.3 ──3V3──► ESP32-S3-WROOM-1
 USB D+/D- ──SRV05-4──► ESP32-S3 native USB (flash + serial)
-IO16 ──► SN74LVC4245A ──330Ω──► terminal pin 3 (DATA1)
-IO17 ──► SN74LVC4245A ──330Ω──► terminal pin 4 (DATA2)
+IO16 ──► SN74AHCT1G125 (5V) ──330Ω──► terminal pin 3 (DATA)
 GND ──────────────────────────────────────────► terminal pin 2
 BOOT jumper (JP1: IO0 to GND, 2-pin header), no reset button (EN RC power-on reset)
 ```
@@ -40,12 +40,12 @@ BOOT jumper (JP1: IO0 to GND, 2-pin header), no reset button (EN RC power-on res
 | USB-C receptacle (USB 2.0, 16 pin) | TYPE-C 16PIN 2MD(073) | C2765186 | extended | no USB-C connector is basic |
 | CC pull-downs | 5.1k 0603 | C23186 | basic | |
 | 3.3V regulator | AMS1117-3.3 | C6186 | basic | ~0.6 W at 350 mA peak, needs copper area |
-| Level shifter | SN74LVC4245APWR | C7859 | preferred extended | dual supply, push-pull ±24 mA, 2 of 8 channels used |
+| Level shifter | SN74AHCT1G125DBVR (SOT-23-5) | C7484 | extended | single buffer at 5V, TTL input (V_IH 2.0 V) accepts 3.3 V, push-pull ±8 mA |
 | USB ESD | SRV05-4 | C7420376 | preferred extended | |
 | BOOT jumper JP1 | 2-pin header 2.54 mm + jumper cap | – | not assembled | THT, hand-soldered like the terminal; only for recovery |
 | Bulk capacitance | 47 µF 10 V 1206 MLCC | C96123 | basic | electrolytics are extended; see open questions |
 | Series resistors, R/C | 0603 | various | basic | |
-| LED terminal | 4-pin 5.08 mm screw terminal ×1 (5V, GND, DATA1, DATA2) | – | not assembled | THT, hand-soldered, excluded from BOM/CPL |
+| LED terminal | 3-pin 5.08 mm screw terminal ×1 (5V, GND, DATA) | – | not assembled | THT, hand-soldered, excluded from BOM/CPL |
 
 Unavoidable extended parts: ESP32 module and USB-C connector. Level shifter and USB ESD
 are "preferred extended" (no extended-part setup fee at JLC).
@@ -65,25 +65,24 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 |---|---|---|---|
 | 2026-12-14 | Folder | `V4/`, KiCad 9 | new design |
 | 2026-12-14 | MCU | ESP32-S3-WROOM-1 | native USB (flash/serial over the USB-C), 4 RMT channels |
-| 2026-12-14 | Level shifter | SN74LVC4245APWR (C7859) | push-pull ±24 mA, both lines in one chip, preferred extended |
+| 2026-12-14 | Level shifter | ~~SN74LVC4245APWR (C7859)~~ → SN74AHCT1G125DBVR (C7484) | one output only: single buffer, SOT-23-5, saves 8 mm board width |
 | 2026-12-14 | Mounting holes | ~~4× M3 in the corners~~ none | requirement 13: PCB is clamped with a 2 mm board |
 | 2026-12-14 | RESET | no button | board is powered only from USB-C: replugging resets it; EN keeps 10k + 1µF |
 | 2026-12-14 | Extras | none: no IR, mic, button input, addon header, fuse, back-feed diode | requirement 9 |
 | 2026-12-14 | BOOT | 2-pin jumper instead of a button | ESP32-S3 native USB flashes without BOOT; the jumper is only for recovery (close it while plugging in USB-C) |
 | 2026-12-14 | Placement | USB-C left edge, screw terminal right edge, ESP32-S3 antenna at the top edge | requirement 10 |
-| 2026-12-14 | Pins | LED data IO16 → DATA1, IO17 → DATA2; USB D-/D+ on IO19/IO20 (native USB) | free GPIOs, no strapping pins |
-| 2026-12-14 | Outputs | 330 Ω series resistor per output; one 4-pin terminal: 1 = 5V, 2 = GND, 3 = DATA1, 4 = DATA2 | requirement 11 |
+| 2026-12-14 | Pins | LED data IO16 → DATA; USB D-/D+ on IO19/IO20 (native USB) | free GPIO, no strapping pin |
+| 2026-12-14 | Output | 330 Ω series resistor; one 3-pin terminal: 1 = 5V, 2 = GND, 3 = DATA | requirements 11, 17 |
 | 2026-12-14 | USB-C | HRO TYPE-C-31-M-12 (C165948) | proven on the V3 USB-C board; no USB-C connector is basic |
 
 ## Schematic status (2026-12-14)
 - `KiCad/WLED_AIO_Controller_V4.kicad_sch` (KiCad 9), PDF: `KiCad/WLED_AIO_Controller_V4.pdf`
 - ERC: 0 errors, 6 warnings (U3 unused B3–B8 inputs tied to GND, flagged as bidirectional-to-GND; intended)
-- Custom symbol SN74LVC4245APW in `Project_Libraries/Project_Symbols/WLED_V4.kicad_sym`
-- Unused U3 A3–A8 outputs left open; DIR and ~OE tied to GND (B → A, always enabled)
+- U3 74AHCT1G125 from the KiCad library: ~OE tied to GND (always enabled), VCC = 5V
 
 ## PCB layout status (2026-12-14)
-- `KiCad/WLED_AIO_Controller_V4.kicad_pcb` (KiCad 9), 2 layers, 58 × 29.5 mm (compact layout), no mounting holes; 2 mm clamping strips along the top and bottom edge without parts or tracks (GND pour only)
-- USB-C on the left edge, 4-pin terminal on the right edge (wire entry outwards), ESP32-S3 antenna
+- `KiCad/WLED_AIO_Controller_V4.kicad_pcb` (KiCad 9), 2 layers, 50 × 29.5 mm (compact layout), no mounting holes; 2 mm clamping strips along the top and bottom edge without parts or tracks (GND pour only)
+- USB-C on the left edge, 3-pin terminal on the right edge (wire entry outwards), ESP32-S3 antenna
   over a 22 × 6 mm cut-out (2 mm corner radius), antenna end flush with the top edge; copper keep-out next to the cut-out (both layers, 48 mm wide). The antenna end lies inside the top clamp strip: the clamp needs a recess there
 - +5V: USB-C VBUS → 2 vias → 2.5 mm B.Cu track under the module → terminal pin 1; GND pour on both layers (the B.Cu pour is split by the +5V track)
 - Rules: track ≥ 0.25 mm (signals), clearance ≥ 0.15 mm (routed with 0.2 mm), vias 0.6 / 0.3 mm
@@ -98,4 +97,4 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 - Silkscreen: no reference labels for capacitors and resistors (still on F.Fab)
 
 ## Open questions
-- Case (board is 58 × 29.5 mm, clamped on the top and bottom edge; recess over the antenna end).
+- Case (board is 50 × 29.5 mm, clamped on the top and bottom edge; recess over the antenna end).
