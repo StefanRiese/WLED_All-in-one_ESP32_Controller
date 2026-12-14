@@ -15,6 +15,7 @@
 11. Only one screw terminal with 4 pins: 5V, GND, DATA1, DATA2 (2026-12-14)
 12. BOOT as a jumper, no RESET button (2026-12-14)
 13. No mounting holes: the PCB is clamped with a 2 mm board (2026-12-14)
+14. The clamp covers 2 mm along the top and bottom edge; compact layout (2026-12-14)
 
 ## Draft plan
 
@@ -79,9 +80,9 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 - Unused U3 A3–A8 outputs left open; DIR and ~OE tied to GND (B → A, always enabled)
 
 ## PCB layout status (2026-12-14)
-- `KiCad/WLED_AIO_Controller_V4.kicad_pcb` (KiCad 9), 2 layers, 66 × 42 mm, no mounting holes
+- `KiCad/WLED_AIO_Controller_V4.kicad_pcb` (KiCad 9), 2 layers, 58 × 37.5 mm (compact layout), no mounting holes; 2 mm clamping strips along the top and bottom edge without parts or tracks (GND pour only)
 - USB-C on the left edge, 4-pin terminal on the right edge (wire entry outwards), ESP32-S3 antenna
-  at the top edge with a copper keep-out (both layers, 48 × 6.75 mm)
+  2.5 mm below the top edge (outside the clamp strip) with a copper keep-out up to the edge (both layers, 48 mm wide)
 - +5V: USB-C VBUS → 2.5 mm track along the bottom → terminal pin 1; GND pour on both layers
 - Rules: track ≥ 0.25 mm (signals), clearance ≥ 0.15 mm (routed with 0.2 mm), vias 0.6 / 0.3 mm
 - DRC: 0 errors, 0 unconnected, schematic parity OK. Remaining warnings:
@@ -90,7 +91,9 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
     (JLCPCB 2-layer minimum)
 - 3D model from LCSC (not in the KiCad library): HRO TYPE-C-31-M-12
 - BOOT is a 2-pin header JP1 (IO0 / GND) at the bottom edge, no RESET button
-- Renders: `Images/`
+- Renders: `Images/` (with parts, and bare board top/bottom)
+- BOOT jumper JP1 + pull-up R4 right next to the module IO0 pin
+- Silkscreen: references of C5, C6, C8, R2, R3 do not fit in the dense column left of the module (still on F.Fab)
 
 ## Open questions
-- Case (board is 66 × 42 mm).
+- Case (board is 58 × 37.5 mm, clamped on the top and bottom edge).

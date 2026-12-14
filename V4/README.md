@@ -21,7 +21,7 @@ Schematic: [KiCad/WLED_AIO_Controller_V4.pdf](./KiCad/WLED_AIO_Controller_V4.pdf
 
 ![V4 render](./Images/WLED_AIO_Controller_V4.png)
 
-Renders: [top](./Images/WLED_AIO_Controller_V4_top.png) · [bottom](./Images/WLED_AIO_Controller_V4_bottom.png)
+Renders: [top](./Images/WLED_AIO_Controller_V4_top.png) · [bottom](./Images/WLED_AIO_Controller_V4_bottom.png) · bare board: [top](./Images/WLED_AIO_Controller_V4_top_bare.png) · [bottom](./Images/WLED_AIO_Controller_V4_bottom_bare.png)
 
 ## Folder structure
 - `KiCad/` – KiCad project (schematic, PCB)
