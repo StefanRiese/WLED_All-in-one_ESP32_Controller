@@ -1,5 +1,5 @@
 Designator,Val,Package,Mid X,Mid Y,Rotation,Layer
-C1,1000µF,CP_Elec_10x10,134.938,-83.82,0.0,top
+C1,470µF,CP_Elec_10x10,134.938,-83.82,0.0,top
 C2,10µF,C_0603_1608Metric,137.681,-77.216,0.0,top
 C3,47µF,C_0805_2012Metric,137.856,-73.914,0.0,top
 C4,10µF,C_0603_1608Metric,143.523,-78.74,0.0,top

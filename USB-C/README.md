@@ -23,6 +23,8 @@ The [addon shields](../README.md#addon-shields) do not fit this board.
   firmware is flashed through the flash connector, as on the original board.
 - The USB shield is connected to GND.
 - The bottom silkscreen shows "USB-C" and "!Max. 3A!".
+- C1 is 470µF / 25V (SUNCON 25CE470LX, LCSC C242042) instead of 1000µF, same
+  10x10mm footprint.
 - No header for the digital microphone / addon shields (J5) and no header for an
   IR remote control (J4). IO32, IO15, IO14, IO18 and SENSOR_VP are not connected.
 - OUT2 also has a 330 Ω series resistor (R8), like OUT1 (R5), so both outputs
@@ -43,7 +45,7 @@ The [addon shields](../README.md#addon-shields) do not fit this board.
 
 |Comment|Designator|Footprint|LCSC
 |---|---|---|---
-1000µF|C1|CP_Elec_10x10|C249474
+470µF|C1|CP_Elec_10x10|C242042
 10µF|C2,C4|C_0603_1608Metric|C19702
 47µF|C3|C_0805_2012Metric|C16780
 100nF|C5,C6,C7|C_0603_1608Metric|C14663
@@ -68,10 +70,12 @@ TXS0102DCU|U3|VSSOP-8_2.3x2mm_P0.5mm|C53434
   deliver 2A or less at 5V; the LEDs then have to be limited accordingly in
   WLED (LED settings, "Maximum current").
 - USB-A to USB-C cables usually do not pass more than about 2A or so.
-- C1 (1000µF) is charged directly from the USB-C input when the cable is plugged
-  in. This works with common USB power supplies, but is more than the USB
-  specification allows, so it is not recommended to power the board from a PC
-  USB port.
+- C1 (470µF, 25V) is charged directly from the USB-C input when the cable is
+  plugged in. This works with common USB power supplies, but is more than the
+  USB specification allows, so it is not recommended to power the board from a
+  PC USB port. 470µF instead of the 1000µF of the barrel jack version halves the
+  inrush current; at 3A max a larger buffer on the board brings no benefit. For
+  long LED cables put an additional capacitor at the LED strip.
 
 ## Wiring diagram
 - [WLED_All-in-one_ESP32_Controller_USB-C.pdf](./WLED_All-in-one_ESP32_Controller_USB-C.pdf)

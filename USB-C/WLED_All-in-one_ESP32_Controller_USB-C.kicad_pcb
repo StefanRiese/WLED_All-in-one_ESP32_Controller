@@ -5162,7 +5162,7 @@
 				)
 			)
 		)
-		(property "Value" "1000µF"
+		(property "Value" "470µF"
 			(at 0 6.2 0)
 			(layer "F.Fab")
 			(uuid "c999a055-ef31-4178-8c9b-9f5e651706e5")
@@ -5197,7 +5197,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C249474"
+		(property "LCSC" "C242042"
 			(at 269.876 167.64 0)
 			(layer "F.Fab")
 			(hide yes)

@@ -2679,7 +2679,7 @@
     (property "Reference" "C1" (id 0) (at 54.991 26.2163 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
-    (property "Value" "1000µF" (id 1) (at 54.991 28.7532 0)
+    (property "Value" "470µF" (id 1) (at 54.991 28.7532 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Footprint" "Capacitor_SMD:CP_Elec_10x10" (id 2) (at 53.0352 31.75 0)
@@ -2688,7 +2688,7 @@
     (property "Datasheet" "~" (id 3) (at 52.07 27.94 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "LCSC" "C249474" (id 4) (at 52.07 27.94 0)
+    (property "LCSC" "C242042" (id 4) (at 52.07 27.94 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (pin "1" (uuid b4d2c23a-7cc4-45c9-8b80-2fac4ca991f3))
@@ -3079,7 +3079,7 @@
       (reference "#PWR0108") (unit 1) (value "GND") (footprint "")
     )
     (path "/db815b65-2e01-4e79-b0a4-f722f7ccdb56"
-      (reference "C1") (unit 1) (value "1000µF") (footprint "Capacitor_SMD:CP_Elec_10x10")
+      (reference "C1") (unit 1) (value "470µF") (footprint "Capacitor_SMD:CP_Elec_10x10")
     )
     (path "/00000000-0000-0000-0000-000061d6fe67"
       (reference "C2") (unit 1) (value "10µF") (footprint "Capacitor_SMD:C_0603_1608Metric")
