@@ -42,7 +42,7 @@ Renders: [angled](./USB-C/Images/WLED_All-in-one_ESP32_Controller_USB-C.png) ·
 - support for LED strips with clock signal
 - connector to flash firmware with CP2104 (3.3V, TX, RX, GND, IO0, GND)
 - :heavy_exclamation_mark: Maximum 5A :heavy_exclamation_mark:
-- connector for digital input (3.3V, GND, IO4) (IR remote control for example)
+- connector for digital input (3.3V, GND, IO18) (IR remote control for example)
 - connector for addon shields (GND, IO32, IO15, IO14, 3.3V, GND, SENSOR_VP)
 
 ## BOM
