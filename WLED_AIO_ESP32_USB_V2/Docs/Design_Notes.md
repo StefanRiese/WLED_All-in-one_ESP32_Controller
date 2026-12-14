@@ -19,6 +19,7 @@
 15. Antenna over a cut-out, flush with the top edge; +5V trunk on the bottom layer (2026-12-14)
 16. USB-C shell 1 mm over the left board edge; BOOT jumper vertical; no C/R silkscreen labels (2026-12-14)
 17. Only one LED output; the SN74LVC4245A is replaced by a single buffer SN74AHCT1G125 → board 50 × 29.5 mm (2026-12-14)
+18. USB-C vertically centred on the left edge; no labels for U2, J1, U3, U4 (2026-12-14)
 
 ## Draft plan
 
@@ -84,7 +85,8 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 - `KiCad/WLED_AIO_Controller_V4.kicad_pcb` (KiCad 9), 2 layers, 50 × 29.5 mm (compact layout), no mounting holes; 2 mm clamping strips along the top and bottom edge without parts or tracks (GND pour only)
 - USB-C on the left edge, 3-pin terminal on the right edge (wire entry outwards), ESP32-S3 antenna
   over a 22 × 6 mm cut-out (2 mm corner radius), antenna end flush with the top edge; copper keep-out next to the cut-out (both layers, 48 mm wide). The antenna end lies inside the top clamp strip: the clamp needs a recess there
-- +5V: USB-C VBUS → 2 vias → 2.5 mm B.Cu track under the module → terminal pin 1; GND pour on both layers (the B.Cu pour is split by the +5V track)
+- USB-C vertically centred on the left edge, AMS1117 below it
+- +5V: USB-C VBUS pads → vias next to the connector → B.Cu riser → 2.5 mm B.Cu track under the module → terminal pin 1; GND pour on both layers (the B.Cu pour is split by the +5V track)
 - Rules: track ≥ 0.25 mm (signals), clearance ≥ 0.15 mm (routed with 0.2 mm), vias 0.6 / 0.3 mm
 - DRC: 0 errors, 0 unconnected, schematic parity OK. Remaining warnings:
   - silkscreen of J1 / J2 / U1 crosses the board edge (connector overhang, antenna outline)
@@ -93,7 +95,7 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 - 3D model from LCSC (not in the KiCad library): HRO TYPE-C-31-M-12
 - Renders: `Images/` (with parts, and bare board top/bottom)
 - BOOT is a 2-pin header JP1 (IO0 / GND) with pull-up R4, between the module and the terminal; no RESET button
-- Silkscreen: no reference labels for capacitors and resistors (still on F.Fab)
+- Silkscreen: no reference labels for capacitors, resistors, J1, U2, U3, U4 and JP1 (still on F.Fab)
 
 ## Production files (JLCPCB)
 - `KiCad/jlcpcb/production_files/`: `GERBER-WLED_AIO_Controller_V4.zip` (Gerbers, Excellon drill, drill maps),
