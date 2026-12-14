@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "WLED_V4")(type "KiCad")(uri "${KIPRJMOD}/Project_Libraries/Project_Footprints/WLED_V4.pretty")(options "")(descr "WLED V4 project footprints"))
+)

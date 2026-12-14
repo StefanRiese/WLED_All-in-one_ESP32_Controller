@@ -144,10 +144,10 @@ A new compact board in [`WLED_AIO_ESP32_USB_V2/`](./WLED_AIO_ESP32_USB_V2/README
 - ESP32-S3-WROOM-1 (N16R8), antenna over a cut-out at the top edge
 - power over USB-C (5V, max. 3A, no USB PD), VBUS goes directly to the LED terminal
 - 1 WS2812B output: GPIO16 → level shifter SN74AHCT1G125 (3.3V → 5V) → 330Ω
-- one 3-pin screw terminal (5V, GND, DATA), not assembled by JLCPCB
+- one 3-pin screw terminal KF301 (5.0 mm, about 10 mm high: 5V, GND, DATA), not assembled by JLCPCB
 - flashing and serial over the USB-C (native USB of the ESP32-S3), no USB-UART bridge needed;
   BOOT jumper for recovery, no reset button
-- 48.1 × 29.5 mm, no mounting holes: the board is clamped along its top and bottom edge (2 mm)
+- 45.4 × 29.5 mm, clamped along its top and bottom edge (2 mm); four 3.5 mm alignment notches in the clamped edges
 
 Schematic: [PDF](./WLED_AIO_ESP32_USB_V2/KiCad/WLED_AIO_Controller_V4.pdf) ·
 production files: [`WLED_AIO_ESP32_USB_V2/KiCad/jlcpcb/production_files/`](./WLED_AIO_ESP32_USB_V2/KiCad/jlcpcb/production_files) ·

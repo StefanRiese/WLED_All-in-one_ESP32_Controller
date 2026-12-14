@@ -23,6 +23,8 @@
 19. Screw terminal vertically centred on the right edge (2026-12-14)
 20. Antenna copper keep-out over the full board width (2026-12-14)
 21. R1, R2, C3 moved above the USB-C → board 48.1 × 29.5 mm (2026-12-14)
+22. AMS1117 1.5 mm right and 0.4 mm down; lower screw terminal KF301 (5.0 mm pitch, about 10 mm instead of 13.8 mm high) → board 45.4 × 29.5 mm (2026-12-14)
+23. Four alignment notches in the clamped edges instead of holes: semicircles 3.5 mm wide / 1.75 mm deep in the top and bottom edge, centred 3 mm from the left and right edge, for pins in the clamp strips (2026-12-14)
 
 ## Draft plan
 
@@ -49,7 +51,7 @@ BOOT jumper (JP1: IO0 to GND, 2-pin header), no reset button (EN RC power-on res
 | BOOT jumper JP1 | 2-pin header 2.54 mm + jumper cap | – | not assembled | THT, hand-soldered like the terminal; only for recovery |
 | Bulk capacitance | 47 µF 10 V 1206 MLCC | C96123 | basic | electrolytics are extended; see open questions |
 | Series resistors, R/C | 0603 | various | basic | |
-| LED terminal | 3-pin 5.08 mm screw terminal ×1 (5V, GND, DATA) | – | not assembled | THT, hand-soldered, excluded from BOM/CPL |
+| LED terminal | 3-pin 5.0 mm screw terminal KF301-5.0-3P ×1 (5V, GND, DATA), about 10 mm high (generic blue KF301, e.g. Cixi Kefa C474882) | – | not assembled | THT, hand-soldered, excluded from BOM/CPL; footprint and 3D model from LCSC in `Project_Libraries/` |
 
 Unavoidable extended parts: ESP32 module and USB-C connector. Level shifter and USB ESD
 are "preferred extended" (no extended-part setup fee at JLC).
@@ -85,7 +87,7 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 - U3 74AHCT1G125 from the KiCad library: ~OE tied to GND (always enabled), VCC = 5V
 
 ## PCB layout status (2026-12-14)
-- `KiCad/WLED_AIO_Controller_V4.kicad_pcb` (KiCad 9), 2 layers, 48.1 × 29.5 mm (compact layout), no mounting holes; 2 mm clamping strips along the top and bottom edge without parts or tracks (GND pour only)
+- `KiCad/WLED_AIO_Controller_V4.kicad_pcb` (KiCad 9), 2 layers, 45.4 × 29.5 mm (compact layout), no mounting holes, four alignment notches in the clamped edges; 2 mm clamping strips along the top and bottom edge without parts or tracks (GND pour only)
 - USB-C on the left edge, 3-pin terminal on the right edge (wire entry outwards), ESP32-S3 antenna
   over a 22 × 6 mm cut-out (2 mm corner radius), antenna end flush with the top edge; copper keep-out over the full board width from the top edge down to the cut-out depth (both layers). The antenna end lies inside the top clamp strip: the clamp needs a recess there
 - USB-C vertically centred on the left edge, AMS1117 below it; R1/R2 (CC) and C3 in a row above the USB-C; screw terminal vertically centred on the right edge (pin 2 = GND on the centre line)
@@ -99,6 +101,8 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 - Renders: `Images/` (with parts, and bare board top/bottom)
 - Column between the module and the terminal: buffer U3, R5, C9, pull-up R4 and BOOT header JP1 (IO0 / GND); no RESET button
 - Bulk caps C1/C2 below the terminal
+- Alignment notches: four semicircles R 1.75 mm in the board outline (top and bottom edge), centres at x = 3.0 mm and x = 42.4 mm, 39.4 mm apart; they stay inside the 2 mm clamp strips, router keep-out around them
+- 3D model / footprint of the KF301 terminal from LCSC (easyeda2kicad), project library `WLED_V4` (`fp-lib-table`)
 - Silkscreen: no reference labels for capacitors, resistors, J1, U2, U3, U4 and JP1 (still on F.Fab)
 
 ## Production files (JLCPCB)
@@ -110,4 +114,4 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 - Board: 2 layers, 1.6 mm, min. drill 0.3 mm, min. track 0.25 mm; the edge outline contains the antenna cut-out
 
 ## Open questions
-- Case (board is 48.1 × 29.5 mm, clamped on the top and bottom edge; recess over the antenna end).
+- Case (board is 45.4 × 29.5 mm, clamped on the top and bottom edge; recess over the antenna end).
