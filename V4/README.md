@@ -1,0 +1,34 @@
+# WLED All-in-one ESP32 Controller V4 (USB-C)
+
+New board, work in progress. Powered over USB-C; layout and components may differ
+from the [V3 boards](../README.md) (barrel jack and [USB-C](../USB-C/README.md)).
+
+## Requirements
+- ESP32
+- 2 digital outputs for WS2812B LEDs
+- Power over USB-C, passed directly to the LED power output
+- Mostly basic components from JLCPCB; JLCPCB manufactures the board and assembles
+  most of the components
+- Screw terminals for the LEDs, not soldered by JLCPCB: one 4-pin terminal
+  (5V, GND, DATA1, DATA2)
+- At least 2 mounting holes (4× M3 planned)
+- No additional components
+- USB-C on the left side, screw terminals on the right side
+
+Plan, part choices and open questions: [Docs/Design_Notes.md](./Docs/Design_Notes.md)
+
+Schematic: [KiCad/WLED_AIO_Controller_V4.pdf](./KiCad/WLED_AIO_Controller_V4.pdf)
+
+![V4 render](./Images/WLED_AIO_Controller_V4.png)
+
+Renders: [top](./Images/WLED_AIO_Controller_V4_top.png) · [bottom](./Images/WLED_AIO_Controller_V4_bottom.png)
+
+## Folder structure
+- `KiCad/` – KiCad project (schematic, PCB)
+  - `Project_Libraries/Project_Symbols/` – project-specific symbols
+  - `Project_Libraries/Project_Footprints/` – project-specific footprints
+  - `Project_Libraries/Project_3DModels/` – project-specific 3D models
+  - `jlcpcb/production_files/` – Gerbers, BOM and CPL for JLCPCB
+- `Images/` – renders and photos
+- `Docs/` – notes, design decisions
+  - `Datasheets/` – datasheets of the used parts

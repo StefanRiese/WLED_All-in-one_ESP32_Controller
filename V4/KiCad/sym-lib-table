@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "WLED_V4")(type "KiCad")(uri "${KIPRJMOD}/Project_Libraries/Project_Symbols/WLED_V4.kicad_sym")(options "")(descr "WLED V4 project symbols"))
+)
