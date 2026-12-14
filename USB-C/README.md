@@ -25,13 +25,15 @@ The [addon shields](../README.md#addon-shields) do not fit this board.
 - The bottom silkscreen shows "USB-C" and "!Max. 3A!".
 - No header for the digital microphone / addon shields (J5) and no header for an
   IR remote control (J4). IO32, IO15, IO14, IO18 and SENSOR_VP are not connected.
+- OUT2 also has a 330 Ω series resistor (R8), like OUT1 (R5), so both outputs
+  can be used as LED data lines.
 
 ## Features
 - ESP32-WROOM-32E
 - USB-C connector for 5V input (power only)
 - 2 output lines for LED data and LED clock or relais
 - level shifter for both outputs (3.3V -> 5V)
-- resistor for data line
+- 330 Ω series resistor on both outputs (R5 on OUT1, R8 on OUT2)
 - support for LED strips with clock signal
 - connector to flash firmware with CP2104 (3.3V, TX, RX, GND, IO0, GND)
 - :heavy_exclamation_mark: Maximum 3A :heavy_exclamation_mark:
@@ -52,7 +54,7 @@ USB-C TYPE-C-31-M-12|J2|USB_C_Receptacle_HRO_TYPE-C-31-M-12|C165948
 Screw_Terminal_01x04|J3|TerminalBlock_bornier-4_P5.08mm|
 10K|R1,R2,R3|R_0603_1608Metric|C25804
 2.7K|R4|R_0603_1608Metric|C13167
-330|R5|R_0603_1608Metric|C23138
+330|R5,R8|R_0603_1608Metric|C23138
 5.1K|R6,R7|R_0603_1608Metric|C23186
 AMS1117-3.3|U1|SOT-89-3|C347256
 ESP32-WROOM-32E|U2|ESP32-WROOM-32|C701342
