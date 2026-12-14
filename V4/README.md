@@ -19,6 +19,8 @@ Plan, part choices and open questions: [Docs/Design_Notes.md](./Docs/Design_Note
 
 Schematic: [KiCad/WLED_AIO_Controller_V4.pdf](./KiCad/WLED_AIO_Controller_V4.pdf)
 
+3D model: [KiCad/WLED_AIO_Controller_V4.step](./KiCad/WLED_AIO_Controller_V4.step)
+
 ![V4 render](./Images/WLED_AIO_Controller_V4.png)
 
 Renders: [top](./Images/WLED_AIO_Controller_V4_top.png) · [bottom](./Images/WLED_AIO_Controller_V4_bottom.png) · bare board: [top](./Images/WLED_AIO_Controller_V4_top_bare.png) · [bottom](./Images/WLED_AIO_Controller_V4_bottom_bare.png)

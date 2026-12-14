@@ -77,7 +77,7 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 
 ## Schematic status (2026-12-14)
 - `KiCad/WLED_AIO_Controller_V4.kicad_sch` (KiCad 9), PDF: `KiCad/WLED_AIO_Controller_V4.pdf`
-- ERC: 0 errors, 6 warnings (U3 unused B3–B8 inputs tied to GND, flagged as bidirectional-to-GND; intended)
+- ERC: 0 errors, 0 warnings
 - U3 74AHCT1G125 from the KiCad library: ~OE tied to GND (always enabled), VCC = 5V
 
 ## PCB layout status (2026-12-14)
@@ -91,10 +91,17 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
   - U1 differs from the library: thermal-via drills of the exposed pad changed from 0.2 to 0.3 mm
     (JLCPCB 2-layer minimum)
 - 3D model from LCSC (not in the KiCad library): HRO TYPE-C-31-M-12
-- BOOT is a 2-pin header JP1 (IO0 / GND) at the bottom edge, no RESET button
 - Renders: `Images/` (with parts, and bare board top/bottom)
-- BOOT jumper JP1 + pull-up R4 right next to the module IO0 pin
+- BOOT is a 2-pin header JP1 (IO0 / GND) with pull-up R4, between the module and the terminal; no RESET button
 - Silkscreen: no reference labels for capacitors and resistors (still on F.Fab)
+
+## Production files (JLCPCB)
+- `KiCad/jlcpcb/production_files/`: `GERBER-WLED_AIO_Controller_V4.zip` (Gerbers, Excellon drill, drill maps),
+  `BOM-WLED_AIO_Controller_V4.csv`, `CPL-WLED_AIO_Controller_V4.csv`
+- 19 parts assembled by JLCPCB (top side only); J2 (screw terminal) and JP1 (BOOT header) are hand-soldered and not in BOM/CPL
+- CPL rotations include the usual KiCad → JLCPCB corrections (SOT-223 / SOT-23-x +180°, ESP32 module +270°):
+  check the placement preview at JLCPCB before ordering, especially U1, U2, U3, U4 and J1
+- Board: 2 layers, 1.6 mm, min. drill 0.3 mm, min. track 0.25 mm; the edge outline contains the antenna cut-out
 
 ## Open questions
 - Case (board is 50 × 29.5 mm, clamped on the top and bottom edge; recess over the antenna end).
