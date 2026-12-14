@@ -1691,7 +1691,7 @@
 			)
 		)
 	)
-	(footprint "WLED_V4:KF301-5.0-3P"
+	(footprint "WLED_AIO_ESP32_USB_V2:KF301-5.0-3P"
 		(layer "F.Cu")
 		(uuid "62e81a92-1ecc-445b-b3f0-bf91395bc359")
 		(at 141.7 114.75 90)
@@ -1987,7 +1987,7 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/Project_Libraries/Project_3DModels/KF301-5.0-3P.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 0 0 4.95)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -5224,20 +5224,8 @@
 			)
 		)
 	)
-	(gr_text "WLED AIO V4"
-		(at 102.5 104 0)
-		(layer "F.SilkS")
-		(uuid "f06bc91a-ef70-400a-8eef-3f061a0f2cb5")
-		(effects
-			(font
-				(size 0.9 0.9)
-				(thickness 0.18)
-			)
-			(justify left)
-		)
-	)
 	(gr_text "ESP32-S3  |  USB-C 5V  |  1x WS2812B"
-		(at 120.5 117 0)
+		(at 120.5 122.3 0)
 		(layer "B.SilkS")
 		(uuid "dac539d0-5417-49ec-9582-8f6e42ad3c1e")
 		(effects
@@ -5249,7 +5237,7 @@
 		)
 	)
 	(gr_text "LED 5V = USB-C 5V: limit current in WLED"
-		(at 120.5 118.6 0)
+		(at 120.5 123.9 0)
 		(layer "B.SilkS")
 		(uuid "b66ee9d1-985d-40a4-9f9b-960f9f2b9de7")
 		(effects
@@ -5261,7 +5249,7 @@
 		)
 	)
 	(gr_text "DATA = GPIO16"
-		(at 122 120.2 0)
+		(at 122 125.5 0)
 		(layer "B.SilkS")
 		(uuid "76c69aed-bb89-4665-8a27-b503cacd7e29")
 		(effects
@@ -5272,8 +5260,8 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "Rev V4.1  2026-12"
-		(at 122 121.8 0)
+	(gr_text "Rev V2.0  2026-12"
+		(at 122 127.1 0)
 		(layer "B.SilkS")
 		(uuid "c6eafffb-6a94-4a4c-afcb-59b5e2979921")
 		(effects
@@ -5320,8 +5308,8 @@
 			(justify left mirror)
 		)
 	)
-	(gr_text "WLED All-in-one ESP32 Controller V4"
-		(at 122 107.4 0)
+	(gr_text "WLED AIO ESP32 USB"
+		(at 122 107.5 0)
 		(layer "B.SilkS")
 		(uuid "d96be3d5-a95b-419c-aef5-4004788e5abe")
 		(effects

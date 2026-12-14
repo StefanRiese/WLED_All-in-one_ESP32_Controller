@@ -1,9 +1,9 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('KiCad electronic assembly'),'2;1');
-FILE_NAME('WLED_AIO_Controller_V4.step','2026-12-14T12:47:28',('Pcbnew')
-  ,('Kicad'),'Open CASCADE STEP processor 7.6','KiCad to STEP converter'
-  ,'Unknown');
+FILE_NAME('WLED_AIO_ESP32_USB_V2.step','2026-12-14T13:14:57',('Pcbnew'),
+  ('Kicad'),'Open CASCADE STEP processor 7.6','KiCad to STEP converter',
+  'Unknown');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;
 DATA;
@@ -15,8 +15,8 @@ DATA;
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
 #6 = PRODUCT_DEFINITION_FORMATION('','',#7);
-#7 = PRODUCT('WLED_AIO_Controller_V4 1','WLED_AIO_Controller_V4 1','',(
-    #8));
+#7 = PRODUCT('WLED_AIO_ESP32_USB_V2 1','WLED_AIO_ESP32_USB_V2 1','',(#8)
+  );
 #8 = PRODUCT_CONTEXT('',#2,'mechanical');
 #9 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #10 = SHAPE_REPRESENTATION('',(#11,#15,#19,#23,#27,#31,#35,#39,#43,#47,
@@ -58,7 +58,7 @@ DATA;
 #45 = DIRECTION('',(0.,0.,1.));
 #46 = DIRECTION('',(1.,0.,0.));
 #47 = AXIS2_PLACEMENT_3D('',#48,#49,#50);
-#48 = CARTESIAN_POINT('',(141.7,-114.75,1.595));
+#48 = CARTESIAN_POINT('',(141.7,-114.75,6.545));
 #49 = DIRECTION('',(0.,-0.,1.));
 #50 = DIRECTION('',(1.110223024625E-16,1.,0.));
 #51 = AXIS2_PLACEMENT_3D('',#52,#53,#54);
@@ -100322,8 +100322,8 @@ SHAPE_REPRESENTATION_RELATIONSHIP() );
 #95176 = PRODUCT_DEFINITION_SHAPE('','',#95177);
 #95177 = PRODUCT_DEFINITION('design','',#95178,#95181);
 #95178 = PRODUCT_DEFINITION_FORMATION('','',#95179);
-#95179 = PRODUCT('WLED_AIO_Controller_V4_PCB',
-  'WLED_AIO_Controller_V4_PCB','',(#95180));
+#95179 = PRODUCT('WLED_AIO_ESP32_USB_V2_PCB','WLED_AIO_ESP32_USB_V2_PCB'
+  ,'',(#95180));
 #95180 = PRODUCT_CONTEXT('',#2,'mechanical');
 #95181 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #95182 = ADVANCED_BREP_SHAPE_REPRESENTATION('',(#11,#95183),#97318);

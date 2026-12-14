@@ -33,7 +33,7 @@
 	(fp_poly (pts (xy -2.999994 1.999996) (xy -1.999996 1.999996) (xy -1.999996 3.499993) (xy -2.999994 3.499993) (xy -2.999994 1.999996)) (stroke (width 0) (type solid)) (fill solid) (layer "F.SilkS"))
 	(fp_poly (pts (xy -2.499995 0.999998) (xy -3.499993 1.999996) (xy -1.499997 1.999996) (xy -2.499995 0.999998)) (stroke (width 0) (type solid)) (fill solid) (layer "F.SilkS"))
 	(model "${KIPRJMOD}/Project_Libraries/Project_3DModels/KF301-5.0-3P.step"
-		(offset (xyz 0.000 0.000 0.000))
+		(offset (xyz 0.000 0.000 4.950))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))
 	)

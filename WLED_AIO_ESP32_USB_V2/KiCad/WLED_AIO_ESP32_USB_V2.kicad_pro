@@ -230,7 +230,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "WLED_AIO_Controller_V4.kicad_pro",
+    "filename": "WLED_AIO_ESP32_USB_V2.kicad_pro",
     "version": 3
   },
   "net_settings": {

@@ -82,12 +82,12 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 | 2026-12-14 | USB-C | HRO TYPE-C-31-M-12 (C165948) | proven on the V3 USB-C board; no USB-C connector is basic |
 
 ## Schematic status (2026-12-14)
-- `KiCad/WLED_AIO_Controller_V4.kicad_sch` (KiCad 9), PDF: `KiCad/WLED_AIO_Controller_V4.pdf`
+- `KiCad/WLED_AIO_ESP32_USB_V2.kicad_sch` (KiCad 9), PDF: `KiCad/WLED_AIO_ESP32_USB_V2.pdf`
 - ERC: 0 errors, 0 warnings
 - U3 74AHCT1G125 from the KiCad library: ~OE tied to GND (always enabled), VCC = 5V
 
 ## PCB layout status (2026-12-14)
-- `KiCad/WLED_AIO_Controller_V4.kicad_pcb` (KiCad 9), 2 layers, 45.4 × 29.5 mm (compact layout), no mounting holes, four alignment notches in the clamped edges; 2 mm clamping strips along the top and bottom edge without parts or tracks (GND pour only)
+- `KiCad/WLED_AIO_ESP32_USB_V2.kicad_pcb` (KiCad 9), 2 layers, 45.4 × 29.5 mm (compact layout), no mounting holes, four alignment notches in the clamped edges; 2 mm clamping strips along the top and bottom edge without parts or tracks (GND pour only)
 - USB-C on the left edge, 3-pin terminal on the right edge (wire entry outwards), ESP32-S3 antenna
   over a 22 × 6 mm cut-out (2 mm corner radius), antenna end flush with the top edge; copper keep-out over the full board width from the top edge down to the cut-out depth (both layers). The antenna end lies inside the top clamp strip: the clamp needs a recess there
 - USB-C vertically centred on the left edge, AMS1117 below it; R1/R2 (CC) and C3 in a row above the USB-C; screw terminal vertically centred on the right edge (pin 2 = GND on the centre line)
@@ -102,12 +102,12 @@ pull-up to 5V, followed by a 74HC14 (C5605) inverter → push-pull 5V output; mo
 - Column between the module and the terminal: buffer U3, R5, C9, pull-up R4 and BOOT header JP1 (IO0 / GND); no RESET button
 - Bulk caps C1/C2 below the terminal
 - Alignment notches: four semicircles R 1.75 mm in the board outline (top and bottom edge), centres at x = 3.0 mm and x = 42.4 mm, 39.4 mm apart; they stay inside the 2 mm clamp strips, router keep-out around them
-- 3D model / footprint of the KF301 terminal from LCSC (easyeda2kicad), project library `WLED_V4` (`fp-lib-table`)
+- 3D model / footprint of the KF301 terminal from LCSC (easyeda2kicad), project library `WLED_AIO_ESP32_USB_V2` (`fp-lib-table`)
 - Silkscreen: no reference labels for capacitors, resistors, J1, U2, U3, U4 and JP1 (still on F.Fab)
 
 ## Production files (JLCPCB)
-- `KiCad/jlcpcb/production_files/`: `GERBER-WLED_AIO_Controller_V4.zip` (Gerbers, Excellon drill, drill maps),
-  `BOM-WLED_AIO_Controller_V4.csv`, `CPL-WLED_AIO_Controller_V4.csv`
+- `KiCad/jlcpcb/production_files/`: `GERBER-WLED_AIO_ESP32_USB_V2.zip` (Gerbers, Excellon drill, drill maps),
+  `BOM-WLED_AIO_ESP32_USB_V2.csv`, `CPL-WLED_AIO_ESP32_USB_V2.csv`
 - 19 parts assembled by JLCPCB (top side only); J2 (screw terminal) and JP1 (BOOT header) are hand-soldered and not in BOM/CPL
 - CPL rotations include the usual KiCad → JLCPCB corrections (SOT-223 / SOT-23-x +180°, ESP32 module +270°):
   check the placement preview at JLCPCB before ordering, especially U1, U2, U3, U4 and J1
