@@ -1,11 +1,12 @@
 # WLED All-in-one ESP32 Controller – USB-C version
 
 This is a variant of the [WLED All-in-one ESP32 Controller](../README.md) with a
-USB-C connector for the 5V input instead of the 5,5mm / 2,1mm barrel jack. The
-layout, the components and the connectors are the same as on the original board,
-so the [WLED configuration](../README.md#wled-configuration), the
-[flashing instructions](../README.md#how-to-flash-software) and the
-[addon shields](../README.md#addon-shields) apply unchanged.
+USB-C connector for the 5V input instead of the 5,5mm / 2,1mm barrel jack and
+without the digital microphone / addon shield header and the IR remote header.
+The rest of the layout, the components and the connectors are the same as on the
+original board, so the [WLED configuration](../README.md#wled-configuration) and
+the [flashing instructions](../README.md#how-to-flash-software) apply unchanged.
+The [addon shields](../README.md#addon-shields) do not fit this board.
 
 <img src="./Images/WLED_All-in-one_ESP32_Controller_USB-C.png" width="50%" height="50%">
 <img src="./Images/WLED_All-in-one_ESP32_Controller_USB-C_top.png" width="50%" height="50%">
@@ -22,6 +23,8 @@ so the [WLED configuration](../README.md#wled-configuration), the
   firmware is flashed through the flash connector, as on the original board.
 - The USB shield is connected to GND.
 - The bottom silkscreen shows "USB-C" and "!Max. 3A!".
+- No header for the digital microphone / addon shields (J5) and no header for an
+  IR remote control (J4). IO32, IO15, IO14, IO18 and SENSOR_VP are not connected.
 
 ## Features
 - ESP32-WROOM-32E
@@ -32,8 +35,6 @@ so the [WLED configuration](../README.md#wled-configuration), the
 - support for LED strips with clock signal
 - connector to flash firmware with CP2104 (3.3V, TX, RX, GND, IO0, GND)
 - :heavy_exclamation_mark: Maximum 3A :heavy_exclamation_mark:
-- connector for digital input (3.3V, GND, IO4) (IR remote control for example)
-- connector for addon shields (GND, IO32, IO15, IO14, 3.3V, GND, SENSOR_VP)
 
 ## BOM
 - 1 x WLED All-in-one ESP32 Controller USB-C presoldered from https://jlcpcb.com/
@@ -46,10 +47,9 @@ so the [WLED configuration](../README.md#wled-configuration), the
 100nF|C5,C6,C7|C_0603_1608Metric|C14663
 1µF|C8|C_0603_1608Metric|C15849
 LED|D1|LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder|C84256
-Conn_01x07_Female|J1,J5|PinHeader_1x07_P2.54mm_Vertical|
+Conn_01x07_Female|J1|PinHeader_1x07_P2.54mm_Vertical|
 USB-C TYPE-C-31-M-12|J2|USB_C_Receptacle_HRO_TYPE-C-31-M-12|C165948
 Screw_Terminal_01x04|J3|TerminalBlock_bornier-4_P5.08mm|
-Conn_01x03_Female|J4|PinHeader_1x03_P2.54mm_Vertical|
 10K|R1,R2,R3|R_0603_1608Metric|C25804
 2.7K|R4|R_0603_1608Metric|C13167
 330|R5|R_0603_1608Metric|C23138
